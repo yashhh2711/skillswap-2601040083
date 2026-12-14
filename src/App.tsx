@@ -22,6 +22,7 @@ import {
 } from './storage/persistence';
 import { SessionDuration, SkillCategory, SkillLevel, SkillOffer, SkillSwapState } from './types';
 import { ActiveTab, Navbar } from './components/Navbar';
+import { HomeView } from './components/HomeView';
 import { MarketplaceView } from './components/MarketplaceView';
 import { WalletView } from './components/WalletView';
 import { MySessionsView } from './components/MySessionsView';
@@ -35,7 +36,7 @@ interface ToastState {
 
 export function App() {
   const [state, setState] = useState<SkillSwapState>(() => loadPersistedState());
-  const [activeTab, setActiveTab] = useState<ActiveTab>('marketplace');
+  const [activeTab, setActiveTab] = useState<ActiveTab>('home');
   const [selectedOfferId, setSelectedOfferId] = useState<string | null>(null);
   const [toast, setToast] = useState<ToastState | null>(null);
   const [theme, setTheme] = useState<'light' | 'dark'>(() => loadTheme());
@@ -200,7 +201,7 @@ export function App() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 transition-colors dark:bg-[#090d16] dark:text-slate-100">
+    <div className="flex min-h-screen flex-col bg-slate-100 text-slate-900 transition-colors dark:bg-[#0B132B] dark:text-slate-100">
       <Navbar
         activeTab={activeTab}
         onTabChange={setActiveTab}
@@ -245,7 +246,22 @@ export function App() {
       )}
 
       {/* Main Content */}
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
+      <main
+        className={
+          activeTab === 'home'
+            ? 'w-full flex-1'
+            : 'mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6 lg:px-8'
+        }
+      >
+        {activeTab === 'home' && (
+          <HomeView
+            activeMember={activeMember}
+            memberBalance={memberBalance}
+            onExploreSkills={() => setActiveTab('marketplace')}
+            onGoToMentorDesk={() => setActiveTab('mentor')}
+          />
+        )}
+
         {activeTab === 'marketplace' && (
           <MarketplaceView
             offers={state.offers}
@@ -285,12 +301,16 @@ export function App() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-200 bg-white py-5 text-center text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
+      <footer
+        className={`border-t border-slate-200 py-5 text-center text-xs text-slate-500 dark:border-slate-800/80 dark:text-[#94A3B8] ${
+          activeTab === 'home' ? 'mt-0 bg-[#F8FAFC] dark:bg-[#0B132B]' : 'mt-8'
+        }`}
+      >
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
           <span>
-            <strong>SkillSwap</strong> · Teach one hour. Learn one hour. Keep every credit honest.
+            <strong className="text-slate-700 dark:text-slate-200">SkillSwap</strong> · Teach one hour. Learn one hour. Keep every credit honest.
           </span>
-          <span className="font-mono-num font-semibold text-indigo-600 dark:text-indigo-400">
+          <span className="font-mono-num font-semibold text-emerald-600 dark:text-emerald-400">
             Enrollment No: 2601040083
           </span>
         </div>

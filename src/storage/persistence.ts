@@ -48,9 +48,9 @@ export function resetPersistedState(): SkillSwapState {
 
 export function loadTheme(): 'light' | 'dark' {
   try {
-    return localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light';
+    return localStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'dark';
   } catch {
-    return 'light';
+    return 'dark';
   }
 }
 

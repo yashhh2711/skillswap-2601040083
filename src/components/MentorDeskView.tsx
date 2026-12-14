@@ -80,7 +80,7 @@ export const MentorDeskView: React.FC<MentorDeskViewProps> = ({
 
   const addCustomSlot = () => {
     if (!customDateTime) {
-      setFormError('Please pick a date and time before clicking Add Slot.');
+      setFormError('Please pick a date and time before clicking Add.');
       return;
     }
     const ms = new Date(customDateTime).getTime();
@@ -125,14 +125,14 @@ export const MentorDeskView: React.FC<MentorDeskViewProps> = ({
 
   return (
     <div className="grid gap-6 lg:grid-cols-12">
-      {/* Left Column: Create Offer Form */}
+      {/* Left Column: Create Offer + Leaderboard */}
       <div className="space-y-6 lg:col-span-5">
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-          <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
+        <section className="ss-card rounded-2xl p-6">
+          <h2 className="font-display text-lg font-extrabold text-slate-900 dark:text-white">
             Create a Skill Offer
           </h2>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-            Publishing as <strong>{activeMember.name}</strong>. You earn credits when you mark a booked session Completed after its start time.
+          <p className="mt-1 text-xs text-slate-500 dark:text-[#94A3B8]">
+            Publishing as <strong className="text-slate-700 dark:text-slate-200">{activeMember.name}</strong>. Credits are earned once you mark a booked session Completed after its start time.
           </p>
 
           <form onSubmit={handleSubmit} className="mt-5 space-y-4">
@@ -152,7 +152,7 @@ export const MentorDeskView: React.FC<MentorDeskViewProps> = ({
                   setFormError(null);
                 }}
                 placeholder="e.g., FastAPI & SQLite Crash Course"
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="ss-surface w-full rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-500/60 focus:outline-none dark:text-white"
               />
             </div>
 
@@ -169,7 +169,7 @@ export const MentorDeskView: React.FC<MentorDeskViewProps> = ({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="What will learners build or practice?"
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="ss-surface w-full rounded-xl px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-500/60 focus:outline-none dark:text-white"
               />
             </div>
 
@@ -185,10 +185,10 @@ export const MentorDeskView: React.FC<MentorDeskViewProps> = ({
                   id="offer-category"
                   value={category}
                   onChange={(e) => setCategory(e.target.value as SkillCategory)}
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  className="ss-surface w-full rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none dark:text-white"
                 >
                   {VALID_CATEGORIES.map((cat) => (
-                    <option key={cat} value={cat}>
+                    <option key={cat} value={cat} className="dark:bg-[#0F172A]">
                       {cat}
                     </option>
                   ))}
@@ -206,10 +206,10 @@ export const MentorDeskView: React.FC<MentorDeskViewProps> = ({
                   id="offer-level"
                   value={level}
                   onChange={(e) => setLevel(e.target.value as SkillLevel)}
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  className="ss-surface w-full rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none dark:text-white"
                 >
                   {VALID_LEVELS.map((lvl) => (
-                    <option key={lvl} value={lvl}>
+                    <option key={lvl} value={lvl} className="dark:bg-[#0F172A]">
                       {lvl}
                     </option>
                   ))}
@@ -229,10 +229,10 @@ export const MentorDeskView: React.FC<MentorDeskViewProps> = ({
                   id="offer-duration"
                   value={duration}
                   onChange={(e) => setDuration(Number(e.target.value) as SessionDuration)}
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  className="ss-surface w-full rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none dark:text-white"
                 >
                   {VALID_DURATIONS.map((d) => (
-                    <option key={d} value={d}>
+                    <option key={d} value={d} className="dark:bg-[#0F172A]">
                       {d} minutes
                     </option>
                   ))}
@@ -253,13 +253,12 @@ export const MentorDeskView: React.FC<MentorDeskViewProps> = ({
                   max={5}
                   value={creditCost}
                   onChange={(e) => setCreditCost(Number(e.target.value))}
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 font-mono-num text-sm text-slate-900 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  className="ss-surface w-full rounded-xl px-3 py-2 font-mono-num text-sm text-slate-900 focus:outline-none dark:text-white"
                 />
               </div>
             </div>
 
-            {/* Time Slots Builder */}
-            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-700 dark:bg-slate-800/40">
+            <div className="ss-surface rounded-xl p-3.5">
               <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                 Time Slots * (next 7 days)
               </p>
@@ -274,7 +273,7 @@ export const MentorDeskView: React.FC<MentorDeskViewProps> = ({
                     key={preset.label}
                     type="button"
                     onClick={() => addPresetSlot(preset.hrs)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-indigo-200 bg-white px-2.5 py-1 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-50 dark:border-indigo-500/30 dark:bg-slate-900 dark:text-indigo-300"
+                    className="inline-flex items-center gap-1 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-500/20 dark:text-emerald-300"
                   >
                     <Plus className="h-3 w-3" />
                     {preset.label}
@@ -288,12 +287,12 @@ export const MentorDeskView: React.FC<MentorDeskViewProps> = ({
                   aria-label="Custom slot date and time"
                   value={customDateTime}
                   onChange={(e) => setCustomDateTime(e.target.value)}
-                  className="flex-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                  className="ss-surface flex-1 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 dark:text-white"
                 />
                 <button
                   type="button"
                   onClick={addCustomSlot}
-                  className="rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-slate-700 dark:bg-slate-700"
+                  className="rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-400"
                 >
                   Add
                 </button>
@@ -304,7 +303,7 @@ export const MentorDeskView: React.FC<MentorDeskViewProps> = ({
                   {slotTimes.map((ms, idx) => (
                     <li
                       key={`${ms}-${idx}`}
-                      className="flex items-center justify-between rounded-lg bg-white px-2.5 py-1.5 text-xs dark:bg-slate-900"
+                      className="flex items-center justify-between rounded-lg border border-slate-200/70 px-3 py-1.5 text-xs dark:border-slate-700/70"
                     >
                       <span className="font-medium text-slate-700 dark:text-slate-200">
                         {formatTimeRange(ms, ms + duration * 60 * 1000)}
@@ -313,7 +312,7 @@ export const MentorDeskView: React.FC<MentorDeskViewProps> = ({
                         type="button"
                         onClick={() => removeSlot(idx)}
                         aria-label="Remove slot"
-                        className="text-slate-400 hover:text-rose-600"
+                        className="text-slate-400 hover:text-rose-500"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -326,7 +325,7 @@ export const MentorDeskView: React.FC<MentorDeskViewProps> = ({
             {formError && (
               <div
                 role="alert"
-                className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs font-medium text-rose-800 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300"
+                className="flex items-start gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs font-medium text-rose-700 dark:text-rose-300"
               >
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                 <span>{formError}</span>
@@ -334,7 +333,7 @@ export const MentorDeskView: React.FC<MentorDeskViewProps> = ({
             )}
 
             {formSuccess && (
-              <div className="flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs font-medium text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300">
+              <div className="flex items-start gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs font-medium text-emerald-700 dark:text-emerald-300">
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
                 <span>{formSuccess}</span>
               </div>
@@ -342,38 +341,40 @@ export const MentorDeskView: React.FC<MentorDeskViewProps> = ({
 
             <button
               type="submit"
-              className="w-full rounded-xl bg-indigo-600 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-indigo-700"
+              className="w-full rounded-xl bg-emerald-500 py-2.5 text-sm font-bold text-white shadow-md shadow-emerald-500/20 transition hover:bg-emerald-400"
             >
               Publish Skill Offer
             </button>
           </form>
         </section>
 
-        {/* Optional Enhancement: Top Mentors Leaderboard */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        {/* Top Mentors Leaderboard */}
+        <section className="ss-card rounded-2xl p-5">
           <div className="mb-3 flex items-center gap-2">
-            <Trophy className="h-4 w-4 text-amber-500" />
+            <Trophy className="h-4 w-4 text-amber-400" />
             <h3 className="text-sm font-bold text-slate-900 dark:text-white">
               Top Mentors Leaderboard
             </h3>
           </div>
-          <div className="space-y-2.5">
+          <div className="space-y-2">
             {topMentors.map((entry, idx) => (
               <div
                 key={entry.member.id}
-                className="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2 text-xs dark:bg-slate-800/60"
+                className="ss-surface flex items-center justify-between rounded-xl px-3.5 py-2.5 text-xs"
               >
                 <div className="flex items-center gap-2.5">
-                  <span className="font-mono-num font-bold text-slate-400">#{idx + 1}</span>
+                  <span className="font-mono-num font-bold text-emerald-600 dark:text-emerald-400">
+                    #{idx + 1}
+                  </span>
                   <span className="font-semibold text-slate-800 dark:text-slate-100">
                     {entry.member.name}
                   </span>
                 </div>
                 <div className="flex items-center gap-3 font-mono-num">
-                  <span className="text-slate-500 dark:text-slate-400">
+                  <span className="text-slate-500 dark:text-[#94A3B8]">
                     {entry.completedCount} completed
                   </span>
-                  <span className="inline-flex items-center gap-0.5 font-semibold text-amber-600 dark:text-amber-400">
+                  <span className="inline-flex items-center gap-0.5 font-semibold text-amber-500">
                     <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
                     {entry.avgRating > 0 ? entry.avgRating.toFixed(1) : '—'}
                   </span>
@@ -386,23 +387,23 @@ export const MentorDeskView: React.FC<MentorDeskViewProps> = ({
 
       {/* Right Column: Bookings on Mentor's Offers */}
       <div className="lg:col-span-7">
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <section className="ss-card rounded-2xl p-6">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
+              <h2 className="font-display text-lg font-extrabold text-slate-900 dark:text-white">
                 Bookings on Your Offers
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-slate-500 dark:text-[#94A3B8]">
                 Sorted by session start time. Mark Booked sessions as Completed after they start to earn credits.
               </p>
             </div>
-            <span className="rounded-full bg-slate-100 px-3 py-1 font-mono-num text-xs font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+            <span className="ss-surface rounded-full px-3 py-1 font-mono-num text-xs font-bold text-slate-700 dark:text-slate-300">
               {sortedMentorBookings.length} total
             </span>
           </div>
 
           {sortedMentorBookings.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-slate-300 p-10 text-center text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400">
+            <div className="ss-surface rounded-xl p-10 text-center text-sm text-slate-500 dark:text-[#94A3B8]">
               No learners have booked your offers yet.
             </div>
           ) : (
@@ -414,39 +415,43 @@ export const MentorDeskView: React.FC<MentorDeskViewProps> = ({
                 return (
                   <div
                     key={booking.id}
-                    className="flex flex-col justify-between gap-3 rounded-xl border border-slate-200 p-4 sm:flex-row sm:items-center dark:border-slate-800"
+                    className="ss-surface flex flex-col justify-between gap-3 rounded-xl p-4 sm:flex-row sm:items-center"
                   >
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded bg-slate-100 px-2 py-0.5 font-mono-num text-xs font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                        <span className="rounded bg-slate-200/70 px-2 py-0.5 font-mono-num text-xs font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
                           {booking.id}
                         </span>
                         <span
                           className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
                             booking.status === 'Booked'
-                              ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300'
+                              ? 'border border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-300'
                               : booking.status === 'Completed'
-                              ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300'
-                              : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
+                              ? 'border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                              : 'border border-slate-500/30 bg-slate-500/10 text-slate-600 dark:text-slate-400'
                           }`}
                         >
                           {booking.status}
                         </span>
-                        <span className="inline-flex items-center gap-1 font-mono-num text-xs font-bold text-amber-700 dark:text-amber-300">
-                          <Coins className="h-3.5 w-3.5 text-amber-500" />+{booking.creditCost} cr
+                        <span className="inline-flex items-center gap-1 font-mono-num text-xs font-bold text-emerald-700 dark:text-emerald-300">
+                          <Coins className="h-3.5 w-3.5 text-emerald-500" />+{booking.creditCost} cr
                         </span>
                       </div>
 
                       <p className="text-sm font-bold text-slate-900 dark:text-white">
                         {booking.skillTitle}
                       </p>
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-[#94A3B8]">
                         <span>
-                          Learner: <strong className="text-slate-700 dark:text-slate-200">{learner?.name ?? 'Learner'}</strong>
+                          Learner:{' '}
+                          <strong className="text-slate-700 dark:text-slate-200">
+                            {learner?.name ?? 'Learner'}
+                          </strong>
                         </span>
                         <span className="inline-flex items-center gap-1">
-                          <Calendar className="h-3.5 w-3.5" />
-                          {formatTimeRange(booking.startTime, booking.endTime)} ({formatRelativeTime(booking.startTime, now)})
+                          <Calendar className="h-3.5 w-3.5 text-emerald-500" />
+                          {formatTimeRange(booking.startTime, booking.endTime)} (
+                          {formatRelativeTime(booking.startTime, now)})
                         </span>
                       </div>
                     </div>
@@ -458,8 +463,8 @@ export const MentorDeskView: React.FC<MentorDeskViewProps> = ({
                           onClick={() => onCompleteBooking(booking.id)}
                           className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
                             hasStarted
-                              ? 'bg-emerald-600 text-white shadow-sm hover:bg-emerald-700'
-                              : 'border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                              ? 'bg-emerald-500 text-white shadow-md shadow-emerald-500/20 hover:bg-emerald-400'
+                              : 'border border-slate-300 text-slate-600 hover:border-slate-400 dark:border-slate-700 dark:text-slate-300'
                           }`}
                         >
                           {hasStarted ? 'Mark Completed' : 'Mark Completed (Not Started)'}

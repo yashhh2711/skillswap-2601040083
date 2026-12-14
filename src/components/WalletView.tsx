@@ -1,5 +1,13 @@
 import React from 'react';
-import { ArrowDownLeft, ArrowUpRight, CheckCircle2, Coins, Download, RefreshCw } from 'lucide-react';
+import {
+  ArrowDownLeft,
+  ArrowUpRight,
+  BarChart3,
+  CheckCircle2,
+  Coins,
+  Download,
+  RefreshCw,
+} from 'lucide-react';
 import { LedgerEntry, Member } from '../types';
 import { formatDateTime } from '../utils/format';
 
@@ -22,6 +30,7 @@ export const WalletView: React.FC<WalletViewProps> = ({ member, balance, ledger 
     .reduce((sum, e) => sum + e.amount, 0);
 
   const isReconciled = member.startingCredits + ledgerSum === balance;
+  const maxBar = Math.max(1, totalSpent, totalRefunded, totalEarned, member.startingCredits);
 
   const handleExportCsv = () => {
     const header = ['Transaction ID', 'Date', 'Type', 'Booking ID', 'Skill', 'Note', 'Amount'];
@@ -47,7 +56,7 @@ export const WalletView: React.FC<WalletViewProps> = ({ member, balance, ledger 
   const typeBadge = (type: LedgerEntry['type']) => {
     if (type === 'booking') {
       return (
-        <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-700 dark:bg-rose-500/15 dark:text-rose-300">
+        <span className="inline-flex items-center gap-1 rounded-full border border-rose-500/30 bg-rose-500/10 px-2.5 py-0.5 text-xs font-semibold text-rose-700 dark:text-rose-300">
           <ArrowUpRight className="h-3 w-3" />
           Booking
         </span>
@@ -55,14 +64,14 @@ export const WalletView: React.FC<WalletViewProps> = ({ member, balance, ledger 
     }
     if (type === 'refund') {
       return (
-        <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">
+        <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-xs font-semibold text-amber-700 dark:text-amber-300">
           <RefreshCw className="h-3 w-3" />
           Refund
         </span>
       );
     }
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
+      <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
         <ArrowDownLeft className="h-3 w-3" />
         Earning
       </span>
@@ -71,68 +80,98 @@ export const WalletView: React.FC<WalletViewProps> = ({ member, balance, ledger 
 
   return (
     <div className="space-y-6">
-      {/* Wallet Summary Cards */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white p-5 shadow-sm dark:border-amber-500/30 dark:from-amber-950/30 dark:to-slate-900">
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="ss-card rounded-2xl p-5">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">
+            <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
               Current Balance
             </span>
-            <Coins className="h-5 w-5 text-amber-500" />
+            <Coins className="h-5 w-5 text-emerald-500" />
           </div>
           <p className="mt-2 font-mono-num text-3xl font-extrabold text-slate-900 dark:text-white">
-            {balance} <span className="text-sm font-semibold text-slate-500">credits</span>
+            {balance} <span className="text-sm font-semibold text-slate-500 dark:text-[#94A3B8]">credits</span>
           </p>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-xs text-slate-500 dark:text-[#94A3B8]">
             Started with {member.startingCredits} credits
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-          <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+        <div className="ss-card rounded-2xl p-5">
+          <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-[#94A3B8]">
             Credits Spent
           </span>
           <p className="mt-2 font-mono-num text-2xl font-extrabold text-rose-600 dark:text-rose-400">
             -{totalSpent}
           </p>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-            Across session bookings
-          </p>
+          <p className="mt-1 text-xs text-slate-500 dark:text-[#94A3B8]">Across session bookings</p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-          <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+        <div className="ss-card rounded-2xl p-5">
+          <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-[#94A3B8]">
             Refunds Received
           </span>
           <p className="mt-2 font-mono-num text-2xl font-extrabold text-amber-600 dark:text-amber-400">
             +{totalRefunded}
           </p>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-            2-hour cancellation policy
-          </p>
+          <p className="mt-1 text-xs text-slate-500 dark:text-[#94A3B8]">2-hour cancellation policy</p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-          <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+        <div className="ss-card rounded-2xl p-5">
+          <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-[#94A3B8]">
             Mentor Earnings
           </span>
           <p className="mt-2 font-mono-num text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">
             +{totalEarned}
           </p>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-            Credited on session completion
-          </p>
+          <p className="mt-1 text-xs text-slate-500 dark:text-[#94A3B8]">Credited on completion</p>
         </div>
       </div>
 
-      {/* Reconciliation Proof Banner */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/70 px-5 py-3.5 dark:border-emerald-500/30 dark:bg-emerald-500/10">
-        <div className="flex items-center gap-2.5 text-sm text-emerald-900 dark:text-emerald-200">
-          <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+      {/* Credit Flow Chart */}
+      <section className="ss-card rounded-2xl p-5">
+        <div className="mb-4 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <BarChart3 className="h-4 w-4 text-emerald-500" />
+            <h2 className="text-sm font-bold text-slate-900 dark:text-white">Credit Flow Overview</h2>
+          </div>
+          <span className="text-xs text-slate-500 dark:text-[#94A3B8]">
+            {ledger.length} ledger event{ledger.length === 1 ? '' : 's'}
+          </span>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-4">
+          {[
+            { label: 'Starting', value: member.startingCredits, color: 'bg-emerald-500' },
+            { label: 'Spent', value: totalSpent, color: 'bg-rose-500' },
+            { label: 'Refunded', value: totalRefunded, color: 'bg-amber-500' },
+            { label: 'Earned', value: totalEarned, color: 'bg-teal-400' },
+          ].map((bar) => (
+            <div key={bar.label} className="ss-surface rounded-xl p-3">
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-semibold text-slate-600 dark:text-slate-300">{bar.label}</span>
+                <span className="font-mono-num font-bold text-slate-900 dark:text-white">
+                  {bar.value} cr
+                </span>
+              </div>
+              <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+                <div
+                  className={`h-full rounded-full ${bar.color} transition-all duration-300`}
+                  style={{ width: `${Math.round((bar.value / maxBar) * 100)}%` }}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Reconciliation Proof */}
+      <div className="ss-card flex flex-wrap items-center justify-between gap-3 rounded-2xl border-emerald-500/30 px-5 py-3.5">
+        <div className="flex items-center gap-2.5 text-sm text-emerald-800 dark:text-emerald-200">
+          <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-500" />
           <span>
             <strong>Ledger Reconciliation:</strong>{' '}
             <span className="font-mono-num">
-              Starting ({member.startingCredits}) + Ledger Sum ({ledgerSum >= 0 ? `+${ledgerSum}` : ledgerSum}) = {balance} credits
+              Starting ({member.startingCredits}) + Ledger Sum (
+              {ledgerSum >= 0 ? `+${ledgerSum}` : ledgerSum}) = {balance} credits
             </span>{' '}
             {isReconciled ? '· Verified' : '· Mismatch'}
           </span>
@@ -142,32 +181,32 @@ export const WalletView: React.FC<WalletViewProps> = ({ member, balance, ledger 
           type="button"
           onClick={handleExportCsv}
           disabled={ledger.length === 0}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-white px-3 py-1.5 text-xs font-semibold text-emerald-800 transition hover:bg-emerald-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-emerald-500/40 dark:bg-slate-900 dark:text-emerald-300"
+          className="ss-surface inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold text-emerald-700 transition hover:border-emerald-500/40 disabled:cursor-not-allowed disabled:opacity-50 dark:text-emerald-300"
         >
           <Download className="h-3.5 w-3.5" />
           Export Ledger CSV
         </button>
       </div>
 
-      {/* Transaction Ledger */}
-      <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <div className="border-b border-slate-100 px-6 py-4 dark:border-slate-800">
+      {/* Complete Credit Ledger */}
+      <section className="ss-card overflow-hidden rounded-2xl">
+        <div className="border-b border-slate-200/70 px-6 py-4 dark:border-slate-800">
           <h2 className="text-base font-bold text-slate-900 dark:text-white">
             Complete Credit Ledger — {member.name}
           </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-slate-500 dark:text-[#94A3B8]">
             Every booking deduction, cancellation refund, and mentor completion earning.
           </p>
         </div>
 
         {ledger.length === 0 ? (
-          <div className="p-10 text-center text-sm text-slate-500 dark:text-slate-400">
+          <div className="p-10 text-center text-sm text-slate-500 dark:text-[#94A3B8]">
             No transactions yet. Book a session in the Marketplace or complete a teaching session to see ledger entries here.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-slate-50 text-xs uppercase tracking-wider text-slate-500 dark:bg-slate-800/60 dark:text-slate-400">
+              <thead className="bg-slate-100/70 text-xs uppercase tracking-wider text-slate-500 dark:bg-slate-900/70 dark:text-[#94A3B8]">
                 <tr>
                   <th className="px-6 py-3 font-semibold">Date</th>
                   <th className="px-6 py-3 font-semibold">Type</th>
@@ -176,13 +215,13 @@ export const WalletView: React.FC<WalletViewProps> = ({ member, balance, ledger 
                   <th className="px-6 py-3 text-right font-semibold">Amount</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody className="divide-y divide-slate-200/60 dark:divide-slate-800/80">
                 {ledger.map((entry) => (
                   <tr
                     key={entry.id}
-                    className="transition hover:bg-slate-50/70 dark:hover:bg-slate-800/40"
+                    className="transition hover:bg-slate-50/60 dark:hover:bg-slate-800/30"
                   >
-                    <td className="whitespace-nowrap px-6 py-3.5 text-xs text-slate-500 dark:text-slate-400">
+                    <td className="whitespace-nowrap px-6 py-3.5 text-xs text-slate-500 dark:text-[#94A3B8]">
                       {formatDateTime(entry.createdAt)}
                     </td>
                     <td className="whitespace-nowrap px-6 py-3.5">{typeBadge(entry.type)}</td>
@@ -190,7 +229,7 @@ export const WalletView: React.FC<WalletViewProps> = ({ member, balance, ledger 
                       <p className="font-semibold text-slate-900 dark:text-white">
                         {entry.skillTitle}
                       </p>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">{entry.note}</p>
+                      <p className="text-xs text-slate-500 dark:text-[#94A3B8]">{entry.note}</p>
                     </td>
                     <td className="whitespace-nowrap px-6 py-3.5 font-mono-num text-xs font-semibold text-slate-600 dark:text-slate-300">
                       {entry.bookingId}
